@@ -1,0 +1,32 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3 uid="uid://dwq1l2fjhy646"]
+
+[ext_resource type="Texture2D" uid="uid://cgrp8d2mdmavv" path="res://sprites/Planes/enemy_3_strip3.png" id="1_8wkg0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5q8tj"]
+atlas = ExtResource("1_8wkg0")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cfbfr"]
+atlas = ExtResource("1_8wkg0")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tiojc"]
+atlas = ExtResource("1_8wkg0")
+region = Rect2(64, 0, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5q8tj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cfbfr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tiojc")
+}],
+"loop": true,
+"name": &"default",
+"speed": 30.0
+}]

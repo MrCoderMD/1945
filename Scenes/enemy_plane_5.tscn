@@ -1,0 +1,89 @@
+[gd_scene load_steps=14 format=3 uid="uid://ctr875ncm4qru"]
+
+[ext_resource type="Texture2D" uid="uid://7vcw24saev8i" path="res://sprites/Planes/enemy5_strip3.png" id="1_pej71"]
+[ext_resource type="Script" uid="uid://bqfcb5m8f1qti" path="res://Scripts/enemy_plane_5.gd" id="1_ukyfo"]
+[ext_resource type="Texture2D" uid="uid://de2t6umnmjenw" path="res://sprites/Planes/enemy5invert_stip0-removebg-preview.png" id="2_bm05i"]
+[ext_resource type="Texture2D" uid="uid://c81ko46tj5x2y" path="res://sprites/Planes/enemy5flip_stip0-removebg-preview.png" id="3_bm05i"]
+[ext_resource type="Texture2D" uid="uid://gyvgx3fcc125" path="res://sprites/Planes/enemy5invert_stip1-removebg-preview.png" id="3_ukyfo"]
+[ext_resource type="Texture2D" uid="uid://bpm3ghr0tft08" path="res://sprites/Planes/enemy5flip_stip1-removebg-preview.png" id="4_ukyfo"]
+[ext_resource type="Texture2D" uid="uid://dbgr5idvh6bx4" path="res://sprites/Planes/enemy5flip_stip2-removebg-preview.png" id="5_7qrdh"]
+[ext_resource type="Texture2D" uid="uid://b7kmlpeukkg3v" path="res://sprites/Planes/enemy5flip_stip3-removebg-preview.png" id="6_fennf"]
+[ext_resource type="Texture2D" uid="uid://baviknvbxbi6f" path="res://sprites/Planes/enemy5flip_stip4-removebg-preview.png" id="7_37dm1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_igbsu"]
+atlas = ExtResource("1_pej71")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qews3"]
+atlas = ExtResource("1_pej71")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g3asj"]
+atlas = ExtResource("1_pej71")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6i8nm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_igbsu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qews3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g3asj")
+}],
+"loop": true,
+"name": &"Default",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_bm05i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ukyfo")
+}],
+"loop": true,
+"name": &"InvertFly",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_bm05i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ukyfo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_7qrdh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_fennf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_37dm1")
+}],
+"loop": false,
+"name": &"PlaneFlip",
+"speed": 30.0
+}]
+
+[node name="EnemyPlane5" type="Area2D" groups=["Player"]]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_ukyfo")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+texture_repeat = 1
+sprite_frames = SubResource("SpriteFrames_6i8nm")
+animation = &"PlaneFlip"
+autoplay = "Default"
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(5, 16, 5, 15, 2, 15, 4, 13, 4, 9, 13, 9, 15, 8, 16, 7, 16, 3, 14, 1, 11, 0, 8, -1, 6, -2, 4, -4, 3, -4, 3, -9, 4, -9, 4, -10, 6, -10, 6, -13, 2, -15, -2, -15, -6, -13, -6, -10, -4, -10, -4, -9, -3, -9, -3, -4, -4, -4, -6, -2, -8, -1, -14, 1, -16, 3, -16, 7, -15, 8, -13, 9, -4, 9, -4, 13, -2, 15, -5, 15, -5, 16)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

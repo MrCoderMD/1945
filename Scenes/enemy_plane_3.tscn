@@ -1,0 +1,32 @@
+[gd_scene load_steps=3 format=3 uid="uid://2erpq2fope46"]
+
+[ext_resource type="Script" uid="uid://c1v7q1kah8ljo" path="res://Scripts/enemy_plane_3.gd" id="1_hnem1"]
+[ext_resource type="SpriteFrames" uid="uid://dwq1l2fjhy646" path="res://sprites/Planes/enemy_plane_3.tres" id="1_r8o3i"]
+
+[node name="EnemyPlane3" type="Area2D"]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_hnem1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+texture_repeat = 1
+sprite_frames = ExtResource("1_r8o3i")
+autoplay = "default"
+frame_progress = 0.43083
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(5, 16, 5, 15, 4, 14, 4, 9, 13, 9, 15, 8, 16, 7, 16, 3, 14, 1, 12, 0, 9, -1, 6, -2, 3, -5, 4, -9, 6, -10, 7, -11, 7, -13, 5, -14, 2, -15, 1, -16, -1, -16, -2, -15, -5, -14, -7, -13, -7, -11, -6, -10, -4, -9, -3, -5, -6, -2, -9, -1, -12, 0, -14, 1, -15, 2, -16, 3, -16, 7, -15, 8, -13, 9, -4, 9, -4, 14, -5, 15, -5, 16)
+
+[node name="BulletStartPos" type="Marker2D" parent="."]
+position = Vector2(0, 16)
+
+[node name="Ene3ShootTimer" type="Timer" parent="."]
+wait_time = 1.5
+autostart = true
+
+[node name="Dir_Changer" type="Timer" parent="."]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Ene3ShootTimer" to="." method="_on_ene_3_shoot_timer_timeout"]
+[connection signal="timeout" from="Dir_Changer" to="." method="_on_dir_changer_timeout"]

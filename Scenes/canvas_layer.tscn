@@ -1,0 +1,109 @@
+[gd_scene load_steps=5 format=3 uid="uid://crdon1558uaxj"]
+
+[ext_resource type="LabelSettings" uid="uid://cfdmsounq3x7s" path="res://theme_font_settings.tres" id="1_5oaki"]
+[ext_resource type="Script" uid="uid://b14q2h7oy37km" path="res://Scripts/canvas_layer.gd" id="1_q85f0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u5uhc"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o6y36"]
+bg_color = Color(3.7542e-06, 0.999447, 0.0934061, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+
+[node name="UI" type="Control" groups=["UI"]]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+script = ExtResource("1_q85f0")
+
+[node name="Scorecounter" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_right = 99.0
+offset_bottom = 96.0
+
+[node name="Score" type="Label" parent="Scorecounter"]
+layout_mode = 2
+text = "0"
+label_settings = ExtResource("1_5oaki")
+
+[node name="Wave" type="Label" parent="Scorecounter"]
+layout_mode = 2
+text = "WAVE:"
+label_settings = ExtResource("1_5oaki")
+
+[node name="HealthBar" type="ProgressBar" parent="Scorecounter"]
+custom_minimum_size = Vector2(200, 20)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/background = SubResource("StyleBoxFlat_u5uhc")
+theme_override_styles/fill = SubResource("StyleBoxFlat_o6y36")
+value = 100.0
+show_percentage = false
+
+[node name="Lives" type="HBoxContainer" parent="Scorecounter"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Scorecounter"]
+layout_mode = 2
+label_settings = ExtResource("1_5oaki")
+
+[node name="AmmoAndReload" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -250.5
+offset_top = -82.0
+offset_right = 250.5
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="AmmoCounter" type="HBoxContainer" parent="AmmoAndReload"]
+layout_mode = 2
+
+[node name="Ammo" type="Label" parent="AmmoAndReload/AmmoCounter"]
+layout_mode = 2
+text = "Weopon:D Level:1 Ammo:50/50"
+label_settings = ExtResource("1_5oaki")
+horizontal_alignment = 2
+
+[node name="Reload" type="Label" parent="AmmoAndReload"]
+layout_mode = 2
+label_settings = ExtResource("1_5oaki")
+horizontal_alignment = 2
+
+[node name="Actions" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -252.0
+offset_top = -185.0
+offset_right = -108.0
+offset_bottom = -41.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="WaveCounter" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = ExtResource("1_5oaki")

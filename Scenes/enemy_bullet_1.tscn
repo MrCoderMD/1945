@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://b2tguvhvk5d2m"]
+
+[ext_resource type="Script" uid="uid://ncu1f50d0jdn" path="res://Scripts/area_2d.gd" id="1_6g1vx"]
+[ext_resource type="Texture2D" uid="uid://b21os5v6pgfwh" path="res://sprites/Bullets/enemybullet1.png" id="2_v57bq"]
+
+[node name="EnemyBullet1" type="Area2D"]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_6g1vx")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("2_v57bq")
+offset = Vector2(-1, 0)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(2, -3, 3, -2, 3, 2, 2, 3, -2, 3, -3, 2, -3, -2, -2, -3)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

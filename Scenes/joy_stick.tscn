@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3 uid="uid://t7f7copm1cc8"]
+
+[ext_resource type="Script" uid="uid://clyreb5eddsub" path="res://Scripts/joy_stick.gd" id="1_0anfc"]
+[ext_resource type="Texture2D" uid="uid://2us4ty4jq2k1" path="res://sprites/Others/JoyStickArea.png" id="1_bsxat"]
+[ext_resource type="Texture2D" uid="uid://7uwwff6gpagf" path="res://sprites/Others/JoyStickButton.png" id="2_0anfc"]
+
+[node name="JoyStick" type="Node2D"]
+script = ExtResource("1_0anfc")
+
+[node name="Area" type="Sprite2D" parent="."]
+texture = ExtResource("1_bsxat")
+
+[node name="Knob" type="Sprite2D" parent="Area"]
+texture = ExtResource("2_0anfc")

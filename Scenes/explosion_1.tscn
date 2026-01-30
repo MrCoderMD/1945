@@ -1,0 +1,64 @@
+[gd_scene load_steps=10 format=3 uid="uid://pyyqt0e4ophx"]
+
+[ext_resource type="Script" uid="uid://j4u4b0fnnm7n" path="res://Scripts/explosion_1.gd" id="1_e4enc"]
+[ext_resource type="Texture2D" uid="uid://dn32wftosohlr" path="res://sprites/Effects/explosion1_strip6.png" id="1_smkgt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a4rsd"]
+atlas = ExtResource("1_smkgt")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b6urq"]
+atlas = ExtResource("1_smkgt")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5kruv"]
+atlas = ExtResource("1_smkgt")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dkilh"]
+atlas = ExtResource("1_smkgt")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ecqu"]
+atlas = ExtResource("1_smkgt")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ijtb"]
+atlas = ExtResource("1_smkgt")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t5v7g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a4rsd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b6urq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5kruv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dkilh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ecqu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ijtb")
+}],
+"loop": false,
+"name": &"default",
+"speed": 30.0
+}]
+
+[node name="Explosion1" type="Node2D"]
+script = ExtResource("1_e4enc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+texture_repeat = 1
+sprite_frames = SubResource("SpriteFrames_t5v7g")
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

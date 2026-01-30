@@ -1,0 +1,73 @@
+[gd_resource type="SpriteFrames" load_steps=11 format=3 uid="uid://bovm0j6dohnht"]
+
+[ext_resource type="Texture2D" uid="uid://dec83y8qw7arl" path="res://sprites/Others/1945_sprites.bmp" id="1_408ib"]
+[ext_resource type="Texture2D" uid="uid://7vcw24saev8i" path="res://sprites/Planes/enemy5_strip3.png" id="2_2dbeh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qe03y"]
+atlas = ExtResource("1_408ib")
+region = Rect2(565, 203, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1a3wa"]
+atlas = ExtResource("1_408ib")
+region = Rect2(565, 236, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvl3g"]
+atlas = ExtResource("1_408ib")
+region = Rect2(565, 269, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_amg6k"]
+atlas = ExtResource("1_408ib")
+region = Rect2(565, 302, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dbbj5"]
+atlas = ExtResource("1_408ib")
+region = Rect2(565, 335, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_un4dt"]
+atlas = ExtResource("2_2dbeh")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kaqm1"]
+atlas = ExtResource("2_2dbeh")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vmhe2"]
+atlas = ExtResource("2_2dbeh")
+region = Rect2(64, 0, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qe03y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1a3wa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uvl3g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_amg6k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dbbj5")
+}],
+"loop": false,
+"name": &"PlaneFlip",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_un4dt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kaqm1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vmhe2")
+}],
+"loop": true,
+"name": &"default",
+"speed": 30.0
+}]

@@ -1,0 +1,50 @@
+[gd_scene load_steps=7 format=3 uid="uid://bluae8dspo80k"]
+
+[ext_resource type="Script" uid="uid://2hrljwcw7a57" path="res://Scripts/enemy_plane_4.gd" id="1_7du11"]
+[ext_resource type="Texture2D" uid="uid://cvxdhms6ibpna" path="res://sprites/Planes/enemy4_strip3.png" id="1_o823v"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_do053"]
+atlas = ExtResource("1_o823v")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mgg6r"]
+atlas = ExtResource("1_o823v")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ygn1m"]
+atlas = ExtResource("1_o823v")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3e1aw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_do053")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mgg6r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ygn1m")
+}],
+"loop": true,
+"name": &"default",
+"speed": 30.0
+}]
+
+[node name="EnemyPlane4" type="Area2D"]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_7du11")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+texture_repeat = 1
+sprite_frames = SubResource("SpriteFrames_3e1aw")
+autoplay = "default"
+frame_progress = 0.252491
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(2, 16, 2, 14, 3, 14, 3, 15, 6, 15, 8, 13, 8, 10, 6, 8, 3, 8, 4, 4, 5, 3, 7, 2, 11, 1, 13, 0, 15, -1, 16, -2, 16, -8, 14, -9, 4, -9, 4, -12, 5, -15, 5, -16, 0, -16, 0, -16, -5, -16, -5, -15, -4, -12, -4, -9, -14, -9, -16, -8, -16, -2, -15, -1, -13, 0, -11, 1, -7, 2, -5, 3, -4, 4, -3, 8, -6, 8, -8, 10, -8, 13, -6, 15, -3, 15, -3, 14, -2, 14, -2, 16)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://dfsi786ct0k6t"]
+
+[ext_resource type="Script" uid="uid://iefqcaebujp" path="res://Scripts/player_bullet_45.gd" id="1_bpha0"]
+[ext_resource type="Texture2D" uid="uid://0475kbtrpqck" path="res://sprites/Bullets/player_bullet_3.png" id="2_bpha0"]
+
+[node name="PlayerBullet3" type="Area2D"]
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("1_bpha0")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture_repeat = 1
+texture = ExtResource("2_bpha0")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-1, -8, 1, -8, 3, -6, 3, 6, 1, 8, -1, 8, -3, 6, -3, -6)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

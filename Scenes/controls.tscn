@@ -1,0 +1,41 @@
+[gd_scene load_steps=9 format=3 uid="uid://c353ymmmrsn35"]
+
+[ext_resource type="Texture2D" uid="uid://dkjoy8ao5duwe" path="res://sprites/Others/ShootButton.png" id="2_m0n3a"]
+[ext_resource type="Script" uid="uid://bves0w201sd2g" path="res://Scripts/shoot_button.gd" id="3_k4nhr"]
+[ext_resource type="Texture2D" uid="uid://dn2oiqqgmiknd" path="res://sprites/Others/ReloadButton.png" id="3_q6vtx"]
+[ext_resource type="Script" uid="uid://cqcl7fv0rt46h" path="res://Scripts/reload_button.gd" id="5_21kh3"]
+[ext_resource type="Texture2D" uid="uid://cqke06ktn86vh" path="res://sprites/Others/PauseButton.png" id="6_k4nhr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_k4nhr"]
+radius = 160.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_21kh3"]
+radius = 17.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_f0kct"]
+radius = 160.0
+
+[node name="Controls" type="Node2D"]
+
+[node name="ShootButton" type="TouchScreenButton" parent="."]
+position = Vector2(1037, 463)
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("2_m0n3a")
+shape = SubResource("CircleShape2D_k4nhr")
+action = "Shoot"
+script = ExtResource("3_k4nhr")
+
+[node name="ReloadButton" type="TouchScreenButton" parent="."]
+position = Vector2(1128, 300)
+scale = Vector2(2.5, 2.5)
+texture_normal = ExtResource("3_q6vtx")
+shape = SubResource("CircleShape2D_21kh3")
+action = "Reload"
+script = ExtResource("5_21kh3")
+
+[node name="PauseButton" type="TouchScreenButton" parent="."]
+position = Vector2(1200, 0)
+scale = Vector2(0.25, 0.25)
+texture_normal = ExtResource("6_k4nhr")
+shape = SubResource("CircleShape2D_f0kct")
+action = "Pause"

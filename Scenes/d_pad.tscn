@@ -1,0 +1,52 @@
+[gd_scene load_steps=6 format=3 uid="uid://cje23jgqpbnd2"]
+
+[ext_resource type="Texture2D" uid="uid://cp2tv8h4j8wmj" path="res://sprites/Others/MoveButton.png" id="1_huj1l"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o6y36"]
+size = Vector2(32, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_shopd"]
+size = Vector2(32, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3h87t"]
+size = Vector2(32, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rfa7q"]
+size = Vector2(32, 96)
+
+[node name="D-Pad" type="Node2D"]
+
+[node name="UpButton" type="TouchScreenButton" parent="."]
+position = Vector2(-48, -48)
+rotation = -1.5708
+scale = Vector2(3, 3)
+texture_normal = ExtResource("1_huj1l")
+shape = SubResource("RectangleShape2D_o6y36")
+passby_press = true
+action = "Up"
+
+[node name="DownButton" type="TouchScreenButton" parent="."]
+position = Vector2(48, 48)
+rotation = 1.5708
+scale = Vector2(3, 3)
+texture_normal = ExtResource("1_huj1l")
+shape = SubResource("RectangleShape2D_shopd")
+passby_press = true
+action = "Down"
+
+[node name="RightButton" type="TouchScreenButton" parent="."]
+position = Vector2(48, -48)
+scale = Vector2(3, 3)
+texture_normal = ExtResource("1_huj1l")
+shape = SubResource("RectangleShape2D_3h87t")
+passby_press = true
+action = "Right"
+
+[node name="LeftButton" type="TouchScreenButton" parent="."]
+position = Vector2(-48, 48)
+rotation = 3.14159
+scale = Vector2(3, 3)
+texture_normal = ExtResource("1_huj1l")
+shape = SubResource("RectangleShape2D_rfa7q")
+passby_press = true
+action = "Left"

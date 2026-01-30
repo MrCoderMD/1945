@@ -1,0 +1,61 @@
+[gd_scene load_steps=7 format=3 uid="uid://bbdmy42syp1df"]
+
+[ext_resource type="Script" uid="uid://cngyrm6ti7260" path="res://Scripts/enemy_plane_2.gd" id="1_4edij"]
+[ext_resource type="Texture2D" uid="uid://csqkbe7ht8qpd" path="res://sprites/Planes/enemy2_strip3.png" id="1_krbnm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6i8v2"]
+atlas = ExtResource("1_krbnm")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ujoby"]
+atlas = ExtResource("1_krbnm")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tjv23"]
+atlas = ExtResource("1_krbnm")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bycic"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6i8v2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ujoby")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tjv23")
+}],
+"loop": true,
+"name": &"default",
+"speed": 30.0
+}]
+
+[node name="EnemyPlane2" type="Area2D"]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_4edij")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_bycic")
+autoplay = "default"
+frame_progress = 0.791661
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-5, 16, 5, 16, 3, 13, 3, 8, 13, 8, 15, 6, 15, 3, 8, 0, 3, -4, 3, -9, 5, -9, 7, -11, 4, -14, 0, -15, -4, -14, -7, -11, -5, -9, -3, -9, -3, -4, -8, 0, -15, 3, -15, 6, -13, 8, -3, 8, -3, 13)
+
+[node name="BulletTimer" type="Timer" parent="."]
+autostart = true
+
+[node name="EneBulletStartPos" type="Marker2D" parent="."]
+texture_filter = 1
+texture_repeat = 1
+position = Vector2(0, 16)
+
+[node name="Dir_Changer" type="Timer" parent="."]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="BulletTimer" to="." method="_on_bullet_timer_timeout"]
+[connection signal="timeout" from="Dir_Changer" to="." method="_on_dir_changer_timeout"]

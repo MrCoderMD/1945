@@ -1,0 +1,43 @@
+[gd_scene load_steps=6 format=3 uid="uid://d38ecuv75im37"]
+
+[ext_resource type="Script" uid="uid://jr8xi4g5cpha" path="res://Scripts/power_up_1_up.gd" id="1_hmp0b"]
+[ext_resource type="Texture2D" uid="uid://dnrn8xxnc8p2t" path="res://sprites/Others/PowerUP_strip2 (1UP).png" id="2_hmp0b"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gdhdt"]
+atlas = ExtResource("2_hmp0b")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1b0my"]
+atlas = ExtResource("2_hmp0b")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sgrp3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gdhdt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1b0my")
+}],
+"loop": true,
+"name": &"new_animation",
+"speed": 2.0
+}]
+
+[node name="PowerUp1Up" type="Area2D"]
+collision_mask = 2
+script = ExtResource("1_hmp0b")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(1, 0)
+sprite_frames = SubResource("SpriteFrames_sgrp3")
+animation = &"new_animation"
+autoplay = "new_animation"
+frame_progress = 0.744781
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+position = Vector2(1, 0)
+polygon = PackedVector2Array(0, -1, 2, -1, 2, 0, 3, 0, 3, 1, 6, 1, 6, 3, 11, 3, 11, 4, 9, 6, 7, 7, 6, 8, 5, 8, 5, 11, 6, 11, 7, 12, 7, 13, 6, 14, -4, 14, -5, 13, -5, 12, -4, 11, -3, 11, -3, 8, -4, 8, -5, 7, -7, 6, -9, 4, -9, 3, -4, 3, -4, 1, -1, 1, -1, 0, 0, 0)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

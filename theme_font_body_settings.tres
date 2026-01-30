@@ -1,0 +1,10 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://dm60ggx8x8qkv"]
+
+[ext_resource type="FontFile" uid="uid://c3gvb8prk87j0" path="res://BlackOpsOne-Regular.ttf" id="1_qhkw7"]
+
+[resource]
+font = ExtResource("1_qhkw7")
+font_size = 30
+font_color = Color(1, 1, 0, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)

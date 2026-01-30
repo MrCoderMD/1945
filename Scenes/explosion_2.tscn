@@ -1,0 +1,69 @@
+[gd_scene load_steps=11 format=3 uid="uid://c8mwvh6meu4mu"]
+
+[ext_resource type="Script" uid="uid://cw0nfjqk73d5t" path="res://Scripts/explosion_2.gd" id="1_tybxe"]
+[ext_resource type="Texture2D" uid="uid://bt6nlf5pkiiyi" path="res://sprites/Effects/explosion2_strip7.png" id="2_7oifv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s1pi1"]
+atlas = ExtResource("2_7oifv")
+region = Rect2(0, 0, 65, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sta84"]
+atlas = ExtResource("2_7oifv")
+region = Rect2(65, 0, 65, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_osf5j"]
+atlas = ExtResource("2_7oifv")
+region = Rect2(130, 0, 65, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_63x6u"]
+atlas = ExtResource("2_7oifv")
+region = Rect2(195, 0, 65, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hisih"]
+atlas = ExtResource("2_7oifv")
+region = Rect2(260, 0, 65, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_acj65"]
+atlas = ExtResource("2_7oifv")
+region = Rect2(325, 0, 65, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1cw2g"]
+atlas = ExtResource("2_7oifv")
+region = Rect2(390, 0, 65, 65)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_57jmm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s1pi1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sta84")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_osf5j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_63x6u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hisih")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_acj65")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1cw2g")
+}],
+"loop": false,
+"name": &"default",
+"speed": 30.0
+}]
+
+[node name="Explosion2" type="Node2D"]
+script = ExtResource("1_tybxe")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_57jmm")
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
